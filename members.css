@@ -1,0 +1,190 @@
+:root {
+  color-scheme: dark;
+  font-family: "IBM Plex Sans Thai", sans-serif;
+  color: #f4f6fc;
+  background: #080e20;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 82% 0, rgba(47, 91, 179, .2), transparent 36rem),
+    #080e20;
+}
+
+a { color: inherit; }
+
+.shell {
+  width: min(100% - 40px, 960px);
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  border-bottom: 1px solid rgba(164, 183, 224, .12);
+}
+
+.back-link {
+  color: #b8c4df;
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.back-link:hover { color: white; }
+
+.brand, .eyebrow {
+  color: #86aaff;
+  font-family: Prompt, sans-serif;
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.intro { padding: 48px 0 28px; }
+.eyebrow { margin: 0 0 8px; }
+
+h1 {
+  margin: 0;
+  font-family: Prompt, sans-serif;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.2;
+}
+
+.description {
+  margin: 10px 0 0;
+  color: #9caac7;
+}
+
+.directory {
+  padding: 20px;
+  border: 1px solid rgba(164, 183, 224, .13);
+  border-radius: 20px;
+  background: rgba(17, 27, 52, .82);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .22);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 420px);
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #334364;
+  border-radius: 12px;
+  background: #0b142b;
+  color: #8da8de;
+}
+
+.search-wrap:focus-within {
+  border-color: #83a8ff;
+  box-shadow: 0 0 0 3px rgba(92, 137, 231, .16);
+}
+
+.search-wrap span { font-size: 1.4rem; line-height: 1; }
+
+.search-wrap input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f4f6fc;
+  font: inherit;
+}
+
+.search-wrap input::placeholder { color: #7483a2; }
+.count { flex: 0 0 auto; color: #aab8d6; font-size: .88rem; }
+
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(164, 183, 224, .1);
+  border-radius: 14px;
+  background: rgba(26, 39, 69, .62);
+}
+
+.avatar {
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #375b9f, #243257);
+  color: #e5edff;
+  font-family: Prompt, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.member-info { min-width: 0; }
+.member-name { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.member-realname { overflow: hidden; margin-top: 2px; color: #9caac7; font-size: .83rem; text-overflow: ellipsis; white-space: nowrap; }
+
+.level {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border: 1px solid rgba(134, 170, 255, .25);
+  border-radius: 999px;
+  background: rgba(74, 113, 190, .16);
+  color: #a9c2ff;
+  font-size: .74rem;
+}
+
+.status {
+  margin: 0;
+  padding: 28px 8px;
+  color: #aab8d6;
+  text-align: center;
+}
+
+.status.error { color: #ffaaa8; }
+.retry { margin-left: 8px; color: #a9c2ff; font: inherit; text-decoration: underline; }
+.status:empty { display: none; }
+
+footer {
+  padding: 20px 0 32px;
+  color: #6f7e9d;
+  font-size: .78rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .shell { width: min(100% - 24px, 960px); }
+  .topbar { min-height: 64px; }
+  .brand { font-size: .62rem; }
+  .intro { padding: 36px 4px 22px; }
+  .directory { padding: 14px; border-radius: 16px; }
+  .toolbar { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .search-wrap { width: 100%; }
+  .members-grid { grid-template-columns: 1fr; gap: 8px; }
+}

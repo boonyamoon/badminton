@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1330">
+  <title>ตารางลงชื่อ · Dukdik Badminton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="members.css">
+  <link rel="stylesheet" href="signups.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back-link" href="members.html">← กลับหน้าสมาชิก</a>
+      <span class="brand">DUKDIK BADMINTON</span>
+    </header>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">SIGNUP RECORDS</p>
+      <h1 id="page-title">ตารางลงชื่อ</h1>
+      <p class="description">รายการลงชื่อทั้งหมดจากระบบ</p>
+    </section>
+    <section class="directory" aria-label="รายการลงชื่อ">
+      <div class="toolbar">
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="ค้นหาชื่อ วันที่ หรือเวลามา" autocomplete="off" aria-label="ค้นหาชื่อ วันที่ หรือเวลามา" disabled>
+        </label>
+        <span id="count" class="count" aria-live="polite"></span>
+      </div>
+      <p id="status" class="status" role="status">กำลังโหลดรายการลงชื่อ…</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">วันที่</th>
+              <th scope="col">สมาชิก</th>
+              <th scope="col">เวลามา</th>
+              <th scope="col">ลงชื่อโดย</th>
+            </tr>
+          </thead>
+          <tbody id="signups"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>แสดงข้อมูลรายการลงชื่อจากระบบ</footer>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="signups.js"></script>
+</body>
+</html>

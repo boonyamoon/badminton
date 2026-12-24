@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1330">
+  <title>สมาชิกทั้งหมด · Dukdik Badminton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="members.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back-link" href="index.html">← กลับหน้าหลัก</a>
+      <a class="brand" href="signups.html">ดูตารางลงชื่อ →</a>
+    </header>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">PLAYER DIRECTORY</p>
+      <h1 id="page-title">สมาชิก</h1>
+      <p class="description">ข้อมูลสมาชิกทั้งหมดจากระบบ</p>
+    </section>
+    <section class="directory" aria-label="รายชื่อสมาชิก">
+      <div class="toolbar">
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="ค้นหาชื่อหรือชื่อเล่น" autocomplete="off" aria-label="ค้นหาชื่อหรือชื่อเล่น" disabled>
+        </label>
+        <span id="count" class="count" aria-live="polite"></span>
+      </div>
+      <p id="status" class="status" role="status">กำลังโหลดรายชื่อสมาชิก…</p>
+      <div id="members" class="members-grid"></div>
+    </section>
+    <footer>แสดงข้อมูลที่จำเป็นสำหรับรายชื่อสมาชิกเท่านั้น</footer>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="members.js"></script>
+</body>
+</html>

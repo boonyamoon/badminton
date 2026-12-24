@@ -1,0 +1,60 @@
+.filter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #aab8d6;
+  font-size: .86rem;
+}
+
+.filter-wrap select {
+  min-height: 46px;
+  padding: 0 30px 0 12px;
+  border: 1px solid #334364;
+  border-radius: 12px;
+  outline: 0;
+  background: #0b142b;
+  color: #f4f6fc;
+  font: inherit;
+}
+
+.filter-wrap select:focus {
+  border-color: #83a8ff;
+  box-shadow: 0 0 0 3px rgba(92, 137, 231, .16);
+}
+
+.matches-table { min-width: 900px; }
+.matches-table td { vertical-align: top; }
+.match-team { min-width: 130px; white-space: normal; }
+.match-time { min-width: 145px; }
+.match-score { font-weight: 600; text-align: center; }
+.match-score small { display: block; margin-top: 4px; color: #9caac7; font-weight: 400; }
+.match-id { color: #9caac7; font-family: monospace; font-size: .8rem; }
+.match-status { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .78rem; }
+.match-status[data-s="done"] { background: rgba(61, 155, 111, .16); color: #8bd7ad; }
+.match-status[data-s="cancelled"] { background: rgba(188, 91, 91, .16); color: #ffaaa8; }
+.match-status[data-s="playing"] { background: rgba(92, 137, 231, .18); color: #a9c2ff; }
+.match-status[data-s="queued"] { background: rgba(219, 168, 75, .16); color: #f0ca7c; }
+
+.filter-wrap select:disabled { opacity: .6; }
+
+.directory .toolbar { flex-wrap: wrap; }
+
+.export-button {
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(134, 170, 255, .35);
+  border-radius: 12px;
+  background: rgba(74, 113, 190, .18);
+  color: #c7d7ff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.export-button:hover:not(:disabled) { background: rgba(74, 113, 190, .3); }
+.export-button:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 600px) {
+  .toolbar .filter-wrap { width: 100%; justify-content: space-between; }
+  .filter-wrap select { flex: 1; }
+  .export-button { width: 100%; }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "dukdik-badminton",
+  "private": true,
+  "scripts": {
+    "test:matches": "node matches.playwright.mjs",
+    "test:matches:80": "node matches.repeat.mjs",
+    "test:matches:watch": "node matches.watch.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

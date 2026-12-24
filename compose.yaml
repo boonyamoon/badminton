@@ -1,0 +1,6 @@
+services:
+  matches-watch:
+    build: .
+    init: true
+    shm_size: 1gb
+    restart: "no"

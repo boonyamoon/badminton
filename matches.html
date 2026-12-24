@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1330">
+  <title>ตารางการแข่งขัน · Dukdik Badminton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="members.css">
+  <link rel="stylesheet" href="signups.css">
+  <link rel="stylesheet" href="matches.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back-link" href="index.html#history">← กลับหน้าผลแข่ง</a>
+      <a class="brand" href="signups.html">ตารางลงชื่อ →</a>
+    </header>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">MATCH RECORDS</p>
+      <h1 id="page-title">ตารางการแข่งขัน</h1>
+      <p class="description">ข้อมูลการแข่งขันทั้งหมดจากระบบ</p>
+    </section>
+    <section class="directory" aria-label="รายการแข่งขัน">
+      <div class="toolbar">
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="ค้นหาชื่อ วันที่ สนาม หรือรหัสแมตช์" autocomplete="off" aria-label="ค้นหาชื่อ วันที่ สนาม หรือรหัสแมตช์" disabled>
+        </label>
+        <label class="filter-wrap">
+          <span>สถานะ</span>
+          <select id="status-filter" aria-label="กรองตามสถานะแมตช์" disabled>
+            <option value="all">ทั้งหมด</option>
+            <option value="done">จบแล้ว</option>
+            <option value="cancelled">ยกเลิก</option>
+            <option value="playing">กำลังแข่ง</option>
+            <option value="queued">รอแข่ง</option>
+          </select>
+        </label>
+        <button id="download-json" class="export-button" type="button" disabled>ดาวน์โหลด JSON</button>
+        <span id="count" class="count" aria-live="polite"></span>
+      </div>
+      <p id="status" class="status" role="status">กำลังโหลดข้อมูลการแข่งขัน…</p>
+      <div class="table-wrap">
+        <table class="matches-table">
+          <thead>
+            <tr>
+              <th scope="col">รหัส</th>
+              <th scope="col">วันที่ในระบบ</th>
+              <th scope="col">เวลาเริ่ม–จบ</th>
+              <th scope="col">ทีม A</th>
+              <th scope="col">ทีม B</th>
+              <th scope="col">คะแนน</th>
+              <th scope="col">สนาม</th>
+              <th scope="col">สถานะ</th>
+            </tr>
+          </thead>
+          <tbody id="matches"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>แสดงแมตช์ทั้งหมด รวมรายการที่ยกเลิก</footer>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="matches.js"></script>
+</body>
+</html>
